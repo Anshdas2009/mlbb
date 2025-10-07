@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MLBB Nickname Verification</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #141E30, #243B55);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.3);
+      width: 320px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+    input {
+      width: 85%;
+      padding: 10px;
+      border-radius: 6px;
+      border: none;
+      margin-bottom: 12px;
+      font-size: 16px;
+      text-align: center;
+    }
+    button {
+      background: #00E0FF;
+      border: none;
+      color: #141E30;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover { background: #03A9F4; }
+    .modal {
+      display: none;
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+      z-index: 1000;
+    }
+    .modal-content {
+      background: #1F2A44;
+      margin: 20% auto;
+      padding: 20px;
+      border-radius: 10px;
+      width: 80%;
+      max-width: 400px;
+      text-align: center;
+    }
+    .close-btn {
+      margin-top: 10px;
+      background: #f44336;
+      border: none;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>MLBB Nickname Verification</h2>
+    <input type="text" id="userId" placeholder="Enter MLBB User ID"><br>
+    <input type="text" id="zoneId" placeholder="Enter Zone ID"><br>
+    <button onclick="verify()">Verify Nickname</button>
+  </div>
+
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <p id="nicknameText"></p>
+      <button class="close-btn" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    async function verify() {
+      const id = document.getElementById('userId').value.trim();
+      const zone = document.getElementById('zoneId').value.trim();
+      if (!id || !zone) return alert('Please enter both User ID and Zone ID.');
+
+      try {
+        // 👇 Replace "your-project-name" after you deploy
+        const url = https://your-project-name.vercel.app/api/nickname?id=${id}&zone=${zone};
+        const res = await fetch(url);
+        const data = await res.json();
+
+        const modal = document.getElementById('modal');
+        const nicknameText = document.getElementById('nicknameText');
+        nicknameText.textContent = data.nickname
+          ? ✅ Verified Nickname: ${data.nickname}
+          : ⚠️ No nickname found.;
+        modal.style.display = 'block';
+      } catch (e) {
+        alert('Error verifying nickname.');
+      }
+    }
+    function closeModal() {
+      document.getElementById('modal').style.display = 'none';
+    }
+    window.onclick = (e) => {
+      if (e.target === document.getElementById('modal')) closeModal();
+    };
+  </script>
+</body>
+</html>
